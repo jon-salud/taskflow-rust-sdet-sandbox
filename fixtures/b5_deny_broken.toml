@@ -1,0 +1,7 @@
+# Intentional B5 R3 broken cargo-deny fixture.
+[bans]
+wildcards = "allow"
+
+[sources]
+unknown-registry = "allow"
+unknown-git = "allow"

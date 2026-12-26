@@ -1,0 +1,23 @@
+---
+source: crates/taskflow-core/tests/snapshot_reports.rs
+expression: report
+---
+{
+  "total": 5,
+  "open_count": 3,
+  "blocked_count": 1,
+  "done_count": 1,
+  "total_estimate_mins": 135,
+  "by_priority": {
+    "medium": 1,
+    "high": 2,
+    "critical": 2
+  },
+  "titles": [
+    "Verify Cargo.lock pinning in CI",
+    "Replace clone sprawl in title summary",
+    "Stub API endpoint with wiremock",
+    "Audit legacy FFI parser boundary",
+    "Add proptest invariant for summary counts"
+  ]
+}

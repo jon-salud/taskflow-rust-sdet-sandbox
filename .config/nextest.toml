@@ -1,0 +1,9 @@
+[profile.default]
+fail-fast = false
+slow-timeout = { period = "30s", terminate-after = 2 }
+
+[profile.ci]
+fail-fast = false
+slow-timeout = { period = "30s", terminate-after = 2 }
+# Scope retries strictly to explicit transient harness tests if needed; never mask unit races globally.
+retries = 0

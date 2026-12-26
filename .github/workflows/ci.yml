@@ -1,0 +1,44 @@
+name: Sandbox CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@2201cc584a476d1b508be977bbe4b7d1c7a52e9c # v2.9.3
+      - name: Doctor preflight
+        run: bash scripts/doctor.sh
+      - name: Formatting gate
+        run: cargo fmt --all -- --check
+      - name: Clippy strict lint gate
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Unit, integration, wiremock, assert_cmd, proptest, insta, and R3 negative checks
+        env:
+          INSTA_UPDATE: no
+        run: cargo test --workspace --all-targets --locked
+      - name: Verify broken R3 fixtures fail audit CLI
+        run: |
+          if cargo run --locked -p taskflow-cli -- audit-safety --path fixtures/b4_unsafe_secret_broken.rs; then
+            echo "Expected broken R3 safety fixture to fail"
+            exit 1
+          fi
+          if cargo run --locked -p taskflow-cli -- audit-ci --path fixtures/b5_ci_broken.yml; then
+            echo "Expected broken R3 CI fixture to fail"
+            exit 1
+          fi
+          cargo run --locked -p taskflow-cli -- audit-safety --path fixtures/solutions/b4_unsafe_secret_clean.rs
+          cargo run --locked -p taskflow-cli -- audit-ci --path fixtures/solutions/b5_ci_clean.yml
+          cargo run --locked -p taskflow-cli -- audit-ci --path .github/workflows/ci.yml
+          cargo run --locked -p taskflow-cli -- audit-ci --path deny.toml

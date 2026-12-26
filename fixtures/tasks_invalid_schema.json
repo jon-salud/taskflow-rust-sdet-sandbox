@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "TF-999",
+      "title": "Contract drift sample",
+      "status": { "state": "todo" },
+      "priority": "high",
+      "estimate_mins": 10,
+      "unexpected_extra_field": "should-fail-strict-serde"
+    }
+  ]
+}

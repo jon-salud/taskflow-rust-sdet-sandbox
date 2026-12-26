@@ -1,0 +1,9 @@
+/target/
+/work/
+.DS_Store
+.env
+.env.*
+*.snap.new
+*.profraw
+*.profdata
+coverage/

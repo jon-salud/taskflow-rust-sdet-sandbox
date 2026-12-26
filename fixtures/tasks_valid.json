@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "TF-101",
+      "title": "Verify Cargo.lock pinning in CI",
+      "status": { "state": "done" },
+      "priority": "critical",
+      "tags": ["ci", "supply-chain"],
+      "estimate_mins": 20
+    },
+    {
+      "id": "TF-102",
+      "title": "Replace clone sprawl in title summary",
+      "status": { "state": "in_progress" },
+      "priority": "high",
+      "tags": ["core", "ownership"],
+      "estimate_mins": 30
+    },
+    {
+      "id": "TF-103",
+      "title": "Stub API endpoint with wiremock",
+      "status": { "state": "todo" },
+      "priority": "high",
+      "tags": ["api", "async"],
+      "estimate_mins": 25
+    },
+    {
+      "id": "TF-104",
+      "title": "Audit legacy FFI parser boundary",
+      "status": { "state": "blocked", "reason": "Awaiting SAFETY invariant contract" },
+      "priority": "critical",
+      "tags": ["security", "r3"],
+      "estimate_mins": 45
+    },
+    {
+      "id": "TF-105",
+      "title": "Add proptest invariant for summary counts",
+      "status": { "state": "todo" },
+      "priority": "medium",
+      "tags": ["tests", "proptest"],
+      "estimate_mins": 15
+    }
+  ]
+}

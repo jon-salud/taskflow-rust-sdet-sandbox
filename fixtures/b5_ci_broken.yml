@@ -1,0 +1,11 @@
+# Intentional B5 R3 broken CI fixture: unpinned action tag, missing --locked,
+# missing rustfmt/clippy gates, and continue-on-error masking failures.
+name: Broken Rust CI
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --workspace
+        continue-on-error: true
